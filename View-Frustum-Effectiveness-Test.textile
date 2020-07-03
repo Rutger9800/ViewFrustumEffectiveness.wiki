@@ -1,0 +1,24 @@
+*What is View Frustum Culling?*
+View Frustum Culling is when you do not render every object in the scene but rather only what is in the camera view.
+
+*Evaluation proposal*
+I want to see how much of a performance impact View Frustum Culling has on FPS by testing it with varying amounts of spheres in the scene. I'm going to use my previous project from the '3D Rendering' course which used the Micro Game Engine.
+
+*How to implement it*
+There are multiple approaches to this. But in any case you need to consider where the view frustum is. You can think of it like a big box collider, when something is in it you render it. I read about
+
+*Things to consider*
+* There's always one light, camera, World and WorldGenerator in the scene, these add 4 to the total amount of objects in the scene.
+* Each sphere consists of 224 triangles and is smooth. The sphere gets assigned an orange material with no texture.
+
+*Difficulties experienced*
+
+*Gathering Data*
+
+*Analysis*
+
+*Hardware Used*
+* GL Renderer : GeForce GTX 950M/PCIe/SSE2
+* GL Version (string) : 4.6.0 NVIDIA 451.48
+
+
