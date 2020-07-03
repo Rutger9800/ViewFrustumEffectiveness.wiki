@@ -5,8 +5,12 @@ View Frustum Culling is when you do not render every object in the scene but rat
 I want to see how much of a performance impact View Frustum Culling has on FPS by testing it with varying amounts of spheres in the scene. I'm going to use my previous project from the '3D Rendering' course which used the Micro Game Engine.
 
 *How to implement it*
-There are multiple approaches to this. But in any case you need to consider where the view frustum is. You can think of it like a big box collider, when something is in it you render it. I read about
-"http://www.lighthouse3d.com/tutorials/view-frustum-culling/clip-space-approach-implementation-details/":http://www.lighthouse3d.com/tutorials/view-frustum-culling/clip-space-approach-implementation-details/ 
+There are multiple approaches to this. But in any case you need to consider where the view frustum is. You can think of it like a big box collider, when something is in it you render it. Basically you check if your object to be rendered is on the correct side of all 6 planes of that box. If it's outside one of them, don't render it. 
+
+I used a multiplication of the Projection Matrix with the View Matrix to create the Frustumbox. I extracted 6 planes from this matrix and use these to check if the object is on the positive side of the plane. I did this by projecting the objects position onto the normal of the plane and then checking the distance from the plane to it's origin with the radius. I can explain better with this image
+!https://github.com/Rutger9800/ViewFrustumEffectiveness/blob/master/WIki%20Sources/plane%20calculations%20explained.png(Dot(p,n) + distance + radius < 0 is outside)!
+
+"http://www.lighthouse3d.com/tutorials/view-frustum-culling/":http://www.lighthouse3d.com/tutorials/view-frustum-culling 
 
 "https://www.youtube.com/watch?v=4p-E_31XOPM":https://www.youtube.com/watch?v=4p-E_31XOPM
 
@@ -15,7 +19,9 @@ There are multiple approaches to this. But in any case you need to consider wher
 * Each sphere consists of 224 triangles and is smooth. The sphere gets assigned an orange material with no texture.
 
 *Difficulties experienced*
+I had some trouble and needed to make some tweaks to find the right spot in the rendering code to put the matrix calculations and the ViewFrustum checking. I ended up calculation the Projection*View matrices every frame (but not every object) and then checking for every independent object if it was inside it. I needed to recalculate those matrices every update since the camera position changes every frame.
 
+Figuring out how, what and how long to make measurements was not easy too. There are a lot of things to consider and you want as little other objects in the scene as possible. Also due to the way my WorldGenerator class works I can only use products of a quadrate. I wound up roughly doubling the amount of spheres every test and turning the Camera in an orbit around the center to make sure objects would appear and dissapear.
 
 *Gathering Data*
 csv file creation
