@@ -18,6 +18,9 @@ There are multiple approaches to this. But in any case you need to consider wher
 
 
 *Gathering Data*
+csv file creation
+"https://stackoverflow.com/questions/25201131/writing-csv-files-from-c":https://stackoverflow.com/questions/25201131/writing-csv-files-from-c
+
 
 *Analysis*
 
@@ -25,6 +28,8 @@ There are multiple approaches to this. But in any case you need to consider wher
 Right now I only check for a radius of 1 on any object which is cool for these spheres. But it would be better to have different checks for different objects. A nice upgrade would be Axis Aligned Bounding Boxes or an Oriented Bounding Box for larger objects and things that are not a sphere. I think it would also be nice to clean-up my code a little since the last bits and pieces were quickly put in there to make my workflow easier.
 
 *Hardware Used*
+* CPU: Intel Core i7 6700HQ Quad Core @ 2.6GHz
+* RAM: 8GB SODIMM 2133MHz
 * GL Renderer : GeForce GTX 950M/PCIe/SSE2
 * GL Version (string) : 4.6.0 NVIDIA 451.48
 
