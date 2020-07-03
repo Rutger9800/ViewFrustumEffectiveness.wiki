@@ -1,11 +1,14 @@
 *What is View Frustum Culling?*
-View Frustum Culling is when you do not render every object in the scene but rather only what is in the camera view.
+View Frustum Culling is when you do not render every object in the scene but rather only what is in or near the camera view.
 
 *Evaluation proposal*
 I want to see how much of a performance impact View Frustum Culling has on FPS by testing it with varying amounts of spheres in the scene. I'm going to use my previous project from the '3D Rendering' course which used the Micro Game Engine.
 
 *How to implement it*
 There are multiple approaches to this. But in any case you need to consider where the view frustum is. You can think of it like a big box collider, when something is in it you render it. I read about
+"http://www.lighthouse3d.com/tutorials/view-frustum-culling/clip-space-approach-implementation-details/":http://www.lighthouse3d.com/tutorials/view-frustum-culling/clip-space-approach-implementation-details/ 
+
+"https://www.youtube.com/watch?v=4p-E_31XOPM":https://www.youtube.com/watch?v=4p-E_31XOPM
 
 *Things to consider*
 * There's always one light, camera, World and WorldGenerator in the scene, these add 4 to the total amount of objects in the scene.
@@ -13,9 +16,13 @@ There are multiple approaches to this. But in any case you need to consider wher
 
 *Difficulties experienced*
 
+
 *Gathering Data*
 
 *Analysis*
+
+*Ways to improve*
+Right now I only check for a radius of 1 on any object which is cool for these spheres. But it would be better to have different checks for different objects. A nice upgrade would be Axis Aligned Bounding Boxes or an Oriented Bounding Box for larger objects and things that are not a sphere. I think it would also be nice to clean-up my code a little since the last bits and pieces were quickly put in there to make my workflow easier.
 
 *Hardware Used*
 * GL Renderer : GeForce GTX 950M/PCIe/SSE2
